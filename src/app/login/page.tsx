@@ -28,35 +28,6 @@ export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [code, setCode] = useState("")
   const [isLoading, setIsLoading] = useState(false)
-  const [activeSlide, setActiveSlide] = useState(0)
-
-  const slides = [
-    {
-      title: "Real-time Grid Monitoring",
-      description: "Advanced AI-powered surveillance keeping your infrastructure secure 24/7.",
-      icon: <Activity className="w-12 h-12 text-blue-400" />,
-      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc48?q=80&w=2000&auto=format&fit=crop"
-    },
-    {
-      title: "Automated Threat Detection",
-      description: "Instant response to unauthorized access attempts with precision tracking.",
-      icon: <ShieldCheck className="w-12 h-12 text-emerald-400" />,
-      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop"
-    },
-    {
-      title: "Secure Personnel Management",
-      description: "Dynamic clearance levels for operators and technicians across all zones.",
-      icon: <User className="w-12 h-12 text-indigo-400" />,
-      image: "https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=2000&auto=format&fit=crop"
-    }
-  ]
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length)
-    }, 5000)
-    return () => clearInterval(timer)
-  }, [])
 
   const handleSendCode = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -105,7 +76,7 @@ export default function LoginPage() {
       }
       
       toast.success("Identity Verified", {
-        description: "Welcome back, operator. Accessing the Lumen grid.",
+        description: "Welcome back, operator. Accessing Lumen.",
       })
       
       setUserName(name || email.split("@")[0] || "Operator")
@@ -131,7 +102,7 @@ export default function LoginPage() {
                 <Shield className="w-8 h-8 text-white" />
               </div>
               <span className="text-2xl font-bold tracking-tight text-slate-900">
-                Lumen<span className="text-blue-600">Grid</span>
+                Lumen
               </span>
             </div>
 
@@ -141,7 +112,7 @@ export default function LoginPage() {
               </h1>
               <p className="text-slate-500 font-medium">
                 {step === "email" 
-                  ? "Enter your credentials to access the secure grid terminal." 
+                  ? "Enter your credentials to access the secure terminal." 
                   : "We've sent a 6-digit clearance code to your email."}
               </p>
             </div>
@@ -152,7 +123,7 @@ export default function LoginPage() {
                   <div className="space-y-2">
                     <Label htmlFor="name" className="text-sm font-bold text-slate-700 ml-1">OPERATOR NAME</Label>
                     <div className="relative group">
-                      <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
+                      <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500 group-focus-within:text-blue-600 transition-colors" />
                       <Input
                         id="name"
                         type="text"
@@ -160,7 +131,7 @@ export default function LoginPage() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         required
-                        className="pl-12 h-14 bg-slate-50 border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-2xl text-slate-900 transition-all placeholder:text-slate-300 border-2 font-medium"
+                        className="pl-12 h-14 bg-slate-50 border-slate-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 rounded-2xl text-slate-900 transition-all placeholder:text-slate-500 border-2 font-medium"
                       />
                     </div>
                   </div>
@@ -168,15 +139,15 @@ export default function LoginPage() {
                   <div className="space-y-2">
                     <Label htmlFor="email" className="text-sm font-bold text-slate-700 ml-1">CLEARANCE EMAIL</Label>
                     <div className="relative group">
-                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
+                      <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500 group-focus-within:text-blue-600 transition-colors" />
                       <Input
                         id="email"
                         type="email"
-                        placeholder="operator@lumen.grid"
+                        placeholder="operator@lumen.network"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
-                        className="pl-12 h-14 bg-slate-50 border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 rounded-2xl text-slate-900 transition-all placeholder:text-slate-300 border-2 font-medium"
+                        className="pl-12 h-14 bg-slate-50 border-slate-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10 rounded-2xl text-slate-900 transition-all placeholder:text-slate-500 border-2 font-medium"
                       />
                     </div>
                   </div>
@@ -210,11 +181,11 @@ export default function LoginPage() {
                     onComplete={() => handleVerifyCode()}
                   >
                     <InputOTPGroup className="gap-3">
-                      <InputOTPSlot index={0} className="w-12 h-16 text-2xl bg-slate-50 border-2 border-slate-200 rounded-2xl text-slate-900 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10" />
+                      <InputOTPSlot index={0} className="w-12 h-16 text-2xl bg-slate-50 border-2 border-slate-200 rounded-2xl text-slate-900 focus:border-blue-600 focus:ring-4 focus:ring-blue-600/10" />
                       <InputOTPSlot index={1} className="w-12 h-16 text-2xl bg-slate-50 border-2 border-slate-200 rounded-2xl text-slate-900" />
                       <InputOTPSlot index={2} className="w-12 h-16 text-2xl bg-slate-50 border-2 border-slate-200 rounded-2xl text-slate-900" />
                     </InputOTPGroup>
-                    <InputOTPSeparator className="text-slate-300" />
+                    <InputOTPSeparator className="text-slate-400" />
                     <InputOTPGroup className="gap-3">
                       <InputOTPSlot index={3} className="w-12 h-16 text-2xl bg-slate-50 border-2 border-slate-200 rounded-2xl text-slate-900" />
                       <InputOTPSlot index={4} className="w-12 h-16 text-2xl bg-slate-50 border-2 border-slate-200 rounded-2xl text-slate-900" />
@@ -235,7 +206,7 @@ export default function LoginPage() {
                   <button 
                     type="button"
                     onClick={() => setStep("email")}
-                    className="w-full text-center text-sm text-slate-400 hover:text-blue-600 transition-colors font-bold"
+                    className="w-full text-center text-sm text-slate-600 hover:text-blue-600 transition-colors font-bold"
                   >
                     Use different clearance email
                   </button>
@@ -244,8 +215,8 @@ export default function LoginPage() {
             )}
           </div>
 
-          <div className="mt-8 pt-8 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-400 tracking-widest uppercase">
-            <span>Grid Terminal v4.2</span>
+          <div className="mt-8 pt-8 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-500 tracking-widest uppercase">
+            <span>Terminal v4.2</span>
             <span className="flex items-center gap-1">
               <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
               Secure Connection
@@ -254,88 +225,92 @@ export default function LoginPage() {
         </div>
 
         {/* Right Side: Visual Section */}
-        <div className="hidden md:flex md:w-[55%] relative overflow-hidden bg-slate-900">
-          {/* Background Image with Overlay */}
-          <div className="absolute inset-0 transition-opacity duration-1000">
-            {slides.map((slide, index) => (
-              <div 
-                key={index}
-                className={`absolute inset-0 transition-all duration-1000 ease-in-out transform ${
-                  index === activeSlide ? "opacity-40 scale-100" : "opacity-0 scale-110"
-                }`}
-              >
-                <img src={slide.image} className="w-full h-full object-cover" alt="" />
-              </div>
-            ))}
-          </div>
+        <div className="hidden md:flex md:w-[55%] relative overflow-hidden bg-slate-900 border-l border-slate-800">
           
-          {/* Animated SVG Grid overlay */}
-          <div className="absolute inset-0 z-10 opacity-30">
-            <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-              <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
-                <path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(59, 130, 246, 0.5)" strokeWidth="0.1"/>
-              </pattern>
-              <rect width="100" height="100" fill="url(#grid)" />
-              
-              {/* Animated scanning lines */}
-              <line 
-                x1="0" y1="0" x2="100" y2="0" 
-                stroke="rgba(59, 130, 246, 0.8)" 
-                strokeWidth="0.5"
-                className="animate-[scan_4s_linear_infinite]"
-              />
-            </svg>
-          </div>
+          {/* Base User Image overlay with slow pan */}
+          <img 
+            src="/bg-cyber.jpg" 
+            className="absolute inset-0 w-full h-full object-cover opacity-80 animate-[slow-pan_30s_linear_infinite_alternate]" 
+            alt="Security Core lattice" 
+          />
+          
+          {/* HUD Gradients for readable text */}
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent z-10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-900/20 to-transparent z-10" />
 
-          {/* Content Overlays */}
-          <div className="relative z-20 w-full p-12 lg:p-20 flex flex-col justify-end text-white">
-            <div className="space-y-12">
-              <div className="space-y-6 max-w-lg animate-in slide-in-from-right-8 duration-700">
-                <div className="inline-block p-4 bg-white/10 backdrop-blur-xl rounded-[32px] border border-white/20">
-                  {slides[activeSlide].icon}
+          {/* Interactive Core Overlays */}
+          <div className="relative z-20 w-full h-full p-12 lg:p-20 flex flex-col justify-between overflow-hidden">
+            
+            {/* Top Diagnostics HUD */}
+            <div className="flex justify-between items-start w-full">
+              <div className="space-y-4 relative z-30">
+                <div className="bg-emerald-500/10 backdrop-blur-md border border-emerald-500/30 px-5 py-2.5 rounded-full text-[11px] font-bold text-emerald-400 flex items-center gap-2 shadow-[0_0_20px_rgba(16,185,129,0.2)] animate-pulse">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  SYSTEM LOAD: OPTIMAL
                 </div>
-                <h2 className="text-5xl font-extrabold leading-tight tracking-tight">
-                  {slides[activeSlide].title}
-                </h2>
-                <p className="text-xl text-blue-100/80 leading-relaxed font-medium">
-                  {slides[activeSlide].description}
-                </p>
-                <Button variant="outline" className="h-14 px-8 rounded-2xl bg-white/10 hover:bg-white text-white hover:text-blue-600 border-white/20 text-lg font-bold transition-all border-2">
-                  Learn more about {slides[activeSlide].title}
-                </Button>
+                <div className="bg-blue-500/10 backdrop-blur-md border border-blue-500/30 px-5 py-2.5 rounded-full text-[11px] font-bold text-blue-400 flex items-center gap-2 shadow-[0_0_20px_rgba(59,130,246,0.2)] animate-pulse [animation-delay:1s]">
+                  <Globe className="w-3.5 h-3.5" /> GRID UPLINK: SECURE
+                </div>
+              </div>
+              
+              <div className="flex flex-col items-end gap-1.5 font-mono text-[10px] text-blue-400/80 tracking-widest leading-none relative z-30">
+                <span className="block animate-pulse [animation-delay:0.2s] bg-slate-950/50 px-2 py-1 rounded">ENC // 0x8F9B..</span>
+                <span className="block animate-pulse [animation-delay:0.5s] bg-slate-950/50 px-2 py-1 rounded">PRT // 24.58.T</span>
+                <span className="block animate-pulse [animation-delay:0.8s] bg-slate-950/50 px-2 py-1 rounded text-emerald-400">NET // ACTIVE</span>
+              </div>
+            </div>
+
+            {/* Central glowing target reticle around padlock */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+              <div className="w-[400px] h-[400px] border border-blue-500/20 rounded-full flex items-center justify-center animate-[spin_60s_linear_infinite]">
+                 <div className="w-[300px] h-[300px] border border-blue-400/30 border-dashed rounded-full flex items-center justify-center animate-[spin_40s_linear_infinite_reverse]">
+                   <div className="w-[200px] h-[200px] bg-blue-500/5 rounded-full blur-3xl" />
+                 </div>
+              </div>
+            </div>
+
+            {/* Bottom Hero HUD */}
+            <div className="w-full max-w-lg relative z-30 animate-in slide-in-from-bottom-8 duration-1000 delay-300 fill-mode-both">
+              <div className="inline-flex w-auto mb-6 relative group cursor-default">
+                <div className="absolute -inset-2 bg-blue-500/30 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition duration-700"></div>
+                <div className="relative p-4 pr-8 bg-slate-950/40 backdrop-blur-xl rounded-[32px] border border-white/10 shadow-[0_0_30px_rgba(59,130,246,0.15)] flex items-center gap-4 group-hover:border-blue-500/40 group-hover:bg-slate-900/60 transition duration-500">
+                  <div className="bg-blue-600 p-3 rounded-2xl shadow-lg shadow-blue-500/30">
+                    <ShieldCheck className="w-7 h-7 text-white" />
+                  </div>
+                  <div>
+                    <h3 className="text-white font-bold tracking-tight text-lg">Central Vault</h3>
+                    <p className="text-blue-200/80 text-sm font-medium">Impenetrable lattice fabric</p>
+                  </div>
+                </div>
               </div>
 
-              {/* Slide Indicators */}
-              <div className="flex gap-4">
-                {slides.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => setActiveSlide(index)}
-                    className={`h-2 transition-all duration-300 rounded-full ${
-                      index === activeSlide ? "w-12 bg-blue-500" : "w-2 bg-blue-500/20"
-                    }`}
-                  />
-                ))}
-              </div>
+              <h2 className="text-5xl font-extrabold leading-[1.1] tracking-tight text-transparent bg-clip-text bg-gradient-to-br from-white via-blue-100 to-blue-400 mb-6 drop-shadow-sm">
+                Next-Gen <br />Threat Intelligence
+              </h2>
+              <p className="text-lg text-blue-100/70 leading-relaxed font-medium mb-8 max-w-md">
+                Protecting your critical assets with an intelligent cyber perimeter. Experience absolute visibility.
+              </p>
             </div>
+            
           </div>
           
-          {/* Floating Data Tags - Animation */}
-          <div className="absolute top-20 right-20 space-y-4 pointer-events-none">
-            <div className="bg-emerald-500/20 backdrop-blur-md border border-emerald-500/30 px-4 py-2 rounded-full text-[10px] font-bold text-emerald-400 flex items-center gap-2 animate-bounce">
-              <Zap className="w-3 h-3" /> GRID LOAD: OPTIMAL
-            </div>
-            <div className="bg-blue-500/20 backdrop-blur-md border border-blue-500/30 px-4 py-2 rounded-full text-[10px] font-bold text-blue-400 flex items-center gap-2 animate-pulse [animation-delay:1s]">
-              <Globe className="w-3 h-3" /> ACTIVE NODES: 2,842
-            </div>
+          {/* Hardware scanning Line overlay */}
+          <div className="absolute inset-0 z-40 pointer-events-none mix-blend-screen opacity-20">
+            <div className="w-full h-[2px] bg-cyan-300 shadow-[0_0_20px_rgba(34,211,238,1)] animate-[scan_8s_ease-in-out_infinite]" />
           </div>
         </div>
       </div>
 
       <style jsx global>{`
         @keyframes scan {
-          0% { transform: translateY(0); }
-          100% { transform: translateY(100vh); }
+          0% { transform: translateY(-100px); opacity: 0; }
+          10% { opacity: 1; }
+          90% { opacity: 1; }
+          100% { transform: translateY(100vh); opacity: 0; }
+        }
+        @keyframes slow-pan {
+          0% { transform: scale(1) translate(0, 0); }
+          100% { transform: scale(1.05) translate(-1%, -1%); }
         }
       `}</style>
     </div>
