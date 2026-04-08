@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Large files
+CLAUDE.zip
+
+# Logs
+lint_output.txt
+tsc_output.txt
+
+# Editor
+.vscode/

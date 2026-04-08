@@ -1,26 +1,134 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-background: hsl(225 16% 7%);
+  --color-foreground: hsl(0 0% 88%);
+
+  --color-card: hsl(225 16% 10%);
+  --color-card-foreground: hsl(0 0% 88%);
+
+  --color-popover: hsl(225 16% 10%);
+  --color-popover-foreground: hsl(0 0% 88%);
+
+  --color-primary: hsl(14 100% 57%);
+  --color-primary-foreground: hsl(0 0% 10%);
+
+  --color-secondary: hsl(240 2% 15%);
+  --color-secondary-foreground: hsl(0 0% 88%);
+
+  --color-muted: hsl(240 2% 15%);
+  --color-muted-foreground: hsl(240 2% 55%);
+
+  --color-accent: hsl(240 2% 15%);
+  --color-accent-foreground: hsl(0 0% 88%);
+
+  --color-destructive: hsl(0 100% 50%);
+  --color-destructive-foreground: hsl(210 40% 98%);
+
+  --color-border: hsl(240 2% 20%);
+  --color-input: hsl(240 2% 20%);
+  --color-ring: hsl(14 100% 57%);
+
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --animate-caret-blink: caret-blink 1.25s ease-out infinite;
+
+  @keyframes caret-blink {
+    0%,
+    70%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility bg-radial-gradient {
+  background-image: radial-gradient(var(--tw-gradient-stops));
+}
+
+@layer base {
+  :root {
+    --background: 225 16% 7%;
+    --foreground: 0 0% 88%;
+    --card: 225 16% 10%;
+    --card-foreground: 0 0% 88%;
+    --popover: 225 16% 10%;
+    --popover-foreground: 0 0% 88%;
+    --primary: 14 100% 57%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 240 2% 15%;
+    --secondary-foreground: 0 0% 88%;
+    --muted: 240 2% 15%;
+    --muted-foreground: 240 2% 55%;
+    --accent: 240 2% 15%;
+    --accent-foreground: 0 0% 88%;
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 240 2% 20%;
+    --input: 240 2% 20%;
+    --ring: 14 100% 57%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 225 16% 7%;
+    --foreground: 0 0% 88%;
+    --card: 225 16% 10%;
+    --card-foreground: 0 0% 88%;
+    --popover: 225 16% 10%;
+    --popover-foreground: 0 0% 88%;
+    --primary: 14 100% 57%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 240 2% 15%;
+    --secondary-foreground: 0 0% 88%;
+    --muted: 240 2% 15%;
+    --muted-foreground: 240 2% 55%;
+    --accent: 240 2% 15%;
+    --accent-foreground: 0 0% 88%;
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 240 2% 20%;
+    --input: 240 2% 20%;
+    --ring: 14 100% 57%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground underline-offset-4 antialiased;
+    background-color: #0F1115;
+  }
+}
+
+/* Custom Serene Layout Utilities */
+.glass-panel {
+  @apply bg-[#15171C]/80 backdrop-blur-xl border border-white/5 shadow-2xl;
+}
+
+.serene-shadow {
+  @apply shadow-[0_8px_30px_rgba(0,0,0,0.4)];
+}
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Animated scan line for threat map background */
+@keyframes scanline {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
 }
